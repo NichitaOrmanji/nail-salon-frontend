@@ -6,7 +6,7 @@ import { clientDate } from '../utils/time'
 import { REBOOK_KEY } from '../utils/rebook'
 import { useStaffAuth } from '../context/StaffAuthContext'
 import ClientCardModal from '../components/clients/ClientCardModal'
-import { Button, ErrorText, PageHeader, Select, TextInput } from '../components/ui'
+import { Button, ButtonLink, ErrorText, PageHeader, Select, TextInput } from '../components/ui'
 import DebtorsView from '../components/clients/DebtorsView'
 import { t, tr } from '../../i18n'
 import Spinner from '../../components/layout/Spinner'
@@ -179,7 +179,9 @@ export default function ClientsPage() {
   }
   return (
     <div className="px-4 md:px-6 py-5 max-w-3xl">
-      <PageHeader title={t('Клиенты')} />
+      <PageHeader title={t('Клиенты')}>
+        <ButtonLink to="/admin-panel/import">{t('Перенести базу')}</ButtonLink>
+      </PageHeader>
       <div role="tablist" aria-label={t('Клиенты')} className="inline-flex rounded-xl overflow-hidden mb-4" style={{ border: '1px solid var(--c-line)' }}>
         {TABS.map(([key, label]) => (
           <button

@@ -211,6 +211,15 @@ export default function ClientCardModal({ phone, onClose, onRebook, onForgotten,
             <Stat label={t('Чаще всего')} value={card.top_service || '—'} />
           </div>
 
+          {card.imported && (
+            <p className="text-xs rounded-xl px-3 py-2" style={{ backgroundColor: 'var(--c-raised)', color: 'var(--c-muted)' }}>
+              {t('Из прошлой программы: {visits} визитов, {spent}', { visits: card.imported.visits, spent: formatMoney(card.imported.spent) })}
+              {card.imported.last_visit && <>{', '}{t('последний визит {date}', { date: clientDate(card.imported.last_visit) })}</>}
+              {card.imported.birthday && <>{' · '}{t('день рождения {date}', { date: clientDate(card.imported.birthday) })}</>}
+              {card.imported.email && <>{' · '}{card.imported.email}</>}
+            </p>
+          )}
+
           <BlacklistSection card={card} onChanged={load} />
 
           <NoteEditor phone={card.phone} initial={card.note} />

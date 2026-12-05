@@ -220,6 +220,14 @@ export default function SalonOverview({ asPage = false }) {
           </ol>
           </>
           )}
+          <div className="rounded-2xl p-4 mt-4 flex flex-wrap items-center justify-between gap-3"
+            style={{ backgroundColor: 'var(--c-card)', border: '1px solid var(--c-line)' }}>
+            <div className="min-w-0 flex-1">
+              <div className="text-ink text-sm font-semibold">{t('Переходите из другой программы?')}</div>
+              <div className="text-gray-400 text-xs mt-0.5">{t('Перенесите клиентов, услуги и будущие записи из Altegio или таблицы Excel за пару минут.')}</div>
+            </div>
+            <ButtonLink to="/admin-panel/import">{t('Перенести базу')}</ButtonLink>
+          </div>
           <p className="text-gray-500 text-xs mt-4">
             {t('Подробные инструкции — в разделе')}{' '}<Link to="/admin-panel/help" className="underline">{t('Помощь')}</Link>{t('. Данные салона меняются в форме «Салон».')}
           </p>
